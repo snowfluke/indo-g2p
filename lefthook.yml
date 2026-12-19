@@ -9,7 +9,7 @@ pre-commit:
     # sweeps in unrelated reformatting.
     # Two kinds of file are excluded here as well as in the tool configs.
     # tools/oxlint/anti-slop is vendored and kept byte-identical to upstream;
-    # src/data is generated. Both are ignored by oxlint and oxfmt internally,
+    # src/data is generated. Both are ignored by bun lint and bun fmt internally,
     # and passing one as an explicit path makes them exit with "no files
     # found" rather than succeeding, which would fail the commit.
     fmt:
@@ -17,7 +17,7 @@ pre-commit:
       exclude:
         - "tools/oxlint/anti-slop/**"
         - "src/data/**"
-      run: bunx oxfmt {staged_files}
+      run: bun fmt --no-script {staged_files}
       stage_fixed: true
 
     lint:
@@ -25,7 +25,7 @@ pre-commit:
       exclude:
         - "tools/oxlint/anti-slop/**"
         - "src/data/**"
-      run: bunx oxlint {staged_files}
+      run: bun lint --no-script {staged_files}
 
     type-check:
       glob: "*.ts"
