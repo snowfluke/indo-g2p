@@ -41,9 +41,9 @@ bun test
 The full gate, which is what CI runs:
 
 ```bash
-bun run fmt          # oxfmt --check
-bun run lint         # oxlint
-bun run type-check   # tsc --noEmit
+bun run fmt          # bun fmt --check
+bun run lint         # bun lint
+bun run type-check   # bun check
 bun test
 bun run build        # emits lib/ for npm
 ```
@@ -145,7 +145,7 @@ python3 scripts/dump-english.py <path-to>/en_US.txt <path-to>/common-words.txt
 - Source files are capped at 300 lines, excluding blanks and comments. Split
   into focused modules past that. Generated data files are exempt.
 - Every file carries an `SPDX-License-Identifier: MIT` header.
-- The [anti-slop](https://github.com/dmmulroy/anti-slop) oxlint rules are on.
+- The [anti-slop](https://github.com/dmmulroy/anti-slop) lint rules are on.
   They reject the patterns a tired author reaches for when unsure of a type:
   widening a value you already know, `unknown` in a signature, `Reflect.get`,
   runtime `typeof` narrowing, and assertions without a `SAFETY:` comment. Fix

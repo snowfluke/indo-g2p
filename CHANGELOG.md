@@ -11,6 +11,11 @@ jsr.json and `src/version.ts` in lockstep; the pre-commit hook rejects drift.
 
 ## [Unreleased]
 
+### Changed
+
+- Development moves to Bun 1.5.0. `bun fmt`, `bun lint` and `bun check`
+  replace oxfmt, oxlint and `tsc --noEmit`. The published package is unchanged.
+
 ## [0.2.1] - 2026-09-08
 
 Two faults the sanonesia-tts corpus exposed on its first run. No export
